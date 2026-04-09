@@ -165,7 +165,7 @@ SI F F_from_Half(U16 half) {
     return vcvt_f32_f16((float16x4_t)half);
 #elif defined(USING_AVX512F)
     return (F)_mm512_cvtph_ps((__m256i)half);
-#elif defined(USING_AVX_F16C)
+#elif defined(USING_AVX_F16C) && defined(__F16C__)
     typedef int16_t __attribute__((vector_size(16))) I16;
     return __builtin_ia32_vcvtph2ps256((I16)half);
 #else
